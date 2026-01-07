@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>溟月城</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Noto+Sans+SC:wght@400;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- 新增 teams 专用样式 -->
+    <link rel="stylesheet" href="css/teams.css" />
+    <link rel="stylesheet" href="css/logs.css" />
+</head>
+<body class="font-sans text-gray-800">
+    <!-- 导航栏 -->
+    <header id="navbar" class="navbar fixed w-full z-50 bg-transparent">
+      <div class="container mx-auto px-4 py-1.5 flex justify-between items-center">
+        <a href="#" class="flex items-center space-x-2">
+          <div class="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center"><i class=""></i></div>
+          <img src="https://www.yysls.cn/pc/fab/20250723194326/img/logo_a9b36efe.png?image_process=format,png" alt="溟月城" class="h-10 w-auto object-contain">
+          <h2 id="nav-logo">·溟月城</h2>
+        </a>
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#home" class="text-white hover:text-secondary transition-colors">首页</a>
+          <a href="#videos" class="text-white hover:text-secondary transition-colors">视频混剪</a>
+          <a href="#events" class="text-white hover:text-secondary transition-colors">百业活动</a>
+          <a href="#logs" class="text-white hover:text-secondary transition-colors">百业日志</a>
+          <a href="#team" class="text-white hover:text-secondary transition-colors">百业成员</a>
+          <a href="#contact" class="text-white hover:text-secondary transition-colors">联系我们</a>
+        </nav>
+        <button id="menu-toggle" class="md:hidden text-white text-2xl"><i class="fa fa-bars"></i></button>
+      </div>
+      <div id="mobile-menu" class="md:hidden hidden bg-dark bg-opacity-95">
+        <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+          <a href="#home" class="text-white hover:text-secondary py-2 transition-colors">首页</a>
+          <a href="#videos" class="text-white hover:text-secondary py-2 transition-colors">视频混剪</a>
+          <a href="#events" class="text-white hover:text-secondary py-2 transition-colors">百业活动</a>
+          <a href="#logs" class="text-white hover:text-secondary py-2 transition-colors">百业日志</a>
+          <a href="#team" class="text-white hover:text-secondary py-2 transition-colors">百业成员</a>
+          <a href="#contact" class="text-white hover:text-secondary py-2 transition-colors">联系我们</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 背景音乐 -->
+    <div id="music-box" style="position:fixed;right:16px;bottom:16px;width:280px;height:52px;display:none;z-index:9999;opacity:0.7;box-shadow:0 4px 12px rgba(0,0,0,.25);border-radius:4px;overflow:hidden;">
+      <iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width="280" height="52"
+              src="https://music.163.com/outchain/player?type=2&id=2689926231&auto=1&height=32"></iframe>
+    </div>
+    <script>
+      function showMusic(){const m=document.getElementById('music-box');if(m.style.display!=='block'){m.style.display='block';document.body.removeEventListener('click',showMusic);}}
+      document.body.addEventListener('click',showMusic);
+      setTimeout(()=>{if(document.getElementById('music-box').style.display!=='block')showMusic();},2000);
+    </script>
+
+    <!-- 英雄区 -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img src="https://www.yysls.cn/pc/gw/20220815175950/img/mhys/bz/8_deecad3.jpg?image_process=format,jpg" alt="溟月城" class="w-full h-full object-cover"/>
+        <div class="absolute inset-0 bg-dark bg-opacity-60"></div>
+      </div>
+      <div class="container mx-auto px-4 z-10 text-center">
+        <img src="https://www.yysls.cn/pc/gw/20220815175950/img/logo3_e2ad630.png" alt="Logo" class="w-[500px] h-auto mb-8 mx-auto rounded-lg shadow-lg"/>
+        <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-bold text-white leading-tight text-shadow mb-6">溟月城</h1>
+        <p class="text-[clamp(1rem,3vw,1.5rem)] text-gray-200 mb-10 max-w-3xl mx-auto">溟月凌空 寒刃惊风 孤城守望 江湖共生</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="#videos" class="px-8 py-3 bg-transparent border-2 border-white hover:border-secondary hover:text-secondary text-white font-semibold rounded-lg transition-all">查看作品</a>
+          <a href="#team" class="px-8 py-3 bg-transparent border-2 border-white hover:border-secondary hover:text-secondary text-white font-semibold rounded-lg transition-all">百业成员</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视频区 -->
+    <section id="videos" class="min-h-screen flex items-center justify-center relative text-white overflow-hidden">
+      <img src="https://www.yysls.cn/pc/gw/20220815175950/img/mhys/jt/5_081c0ac.jpg?image_process=format,jpg" class="absolute inset-0 w-full h-full object-cover -z-20">
+      <div class="absolute inset-0 bg-black/60 -z-10"></div>
+      <div class="container mx-auto px-4 relative z-10">
+        <div class="pt-10">
+          <div id="video-tabs" class="flex flex-wrap justify-center gap-4 mb-12">
+            <button class="video-filter px-6 py-3 rounded-full bg-white/20 hover:bg-white/30 text-white transition-colors active text-lg" data-filter="all">全部视频</button>
+            <button class="video-filter px-6 py-3 rounded-full bg-white/20 hover:bg-white/30 text-white transition-colors text-lg" data-filter="trailer">百业混剪</button>
+            <button class="video-filter px-6 py-3 rounded-full bg-white/20 hover:bg-white/30 text-white transition-colors text-lg" data-filter="devlog">个人展示</button>
+            <button class="video-filter px-6 py-3 rounded-full bg-white/20 hover:bg-white/30 text-white transition-colors text-lg" data-filter="character">视频创作</button>
+          </div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl shadow-2xl overflow-hidden mb-8">
+          <div class="relative">
+            <button id="prev-video" class="carousel-control absolute left-6 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-black/50 text-white hover:bg-black/70 transition text-2xl"><i class="fa fa-chevron-left"></i></button>
+            <div class="mx-auto" style="width: 1320px; height: 780px; max-width: 100%;">
+              <iframe id="main-video" class="w-full h-full rounded-2xl" src="" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <button id="next-video" class="carousel-control absolute right-6 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-black/50 text-white hover:bg-black/70 transition text-2xl"><i class="fa fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 百业活动区 -->
+    <section id="events" class="min-h-screen flex items-center justify-center relative text-white overflow-hidden">
+      <img src="https://www.yysls.cn/pc/gw/20220815175950/img/mhys/bz/22_52472ed.jpg?image_process=format,jpg" class="absolute inset-0 w-full h-full object-cover -z-20">
+      <div class="absolute inset-0 bg-black/50 -z-10"></div>
+      <div class="container mx-auto px-4 relative z-10">
+        <div class="text-center mb-12">
+          <h2 class="text-[clamp(2.5rem,7vw,4rem)] font-bold text-white mb-4">百业活动</h2>
+        </div>
+        <div class="max-w-7xl mx-auto relative" id="event-carousel">
+          <div id="event-slides" class="relative w-full h-[80vh] max-h-[800px] rounded-2xl shadow-2xl overflow-hidden"></div>
+          <button data-dir="-1" class="absolute left-6 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-black/50 text-white hover:bg-black/70 transition text-2xl"><i class="fa fa-chevron-left"></i></button>
+          <button data-dir="1"  class="absolute right-6 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-black/50 text-white hover:bg-black/70 transition text-2xl"><i class="fa fa-chevron-right"></i></button>
+          <div id="event-dots" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 百业成员 —— 全屏 teams.html 方案 -->
+    <section id="team" class="min-h-screen relative text-white overflow-hidden">
+      <link rel="stylesheet" href="css/teams.css">
+      <div class="member-showcase" id="memberShowcase">
+          <div id="memberBackgrounds"></div>
+          <div class="overlay"></div>
+          <div id="memberInfos"></div>
+          <div class="member-photo-switcher" id="photoSwitcher"></div>
+          <div class="navigation">
+              <button class="nav-btn prev-btn">❮</button>
+              <button class="nav-btn next-btn">❯</button>
+          </div>
+          <div class="member-indicators" id="indicators"></div>
+      </div>
+    </section>
+
+    <!-- 百业日志区 -->
+    <section id="logs" class="min-h-screen flex items-center justify-center relative text-white overflow-hidden">
+      <img src="http://lsky.liu25.asia/i/2025/11/01/690589212298d.webp" class="absolute inset-0 w-full h-full object-cover -z-20">
+      <div class="absolute inset-0 bg-black/60 -z-10"></div>
+      <div class="container mx-auto px-4 relative z-10 py-16">
+        <div class="text-center mb-10">
+          <h2 class="text-[clamp(2.2rem,6vw,3.6rem)] font-bold text-white mb-3">百业历程</h2>
+          <p class="text-gray-200/90">记录每一次相聚与江湖瞬间</p>
+        </div>
+
+        <div class="max-w-5xl mx-auto">
+          <div id="log-list" class="space-y-4"></div>
+          <div id="log-empty" class="text-center text-gray-300/80 py-16 hidden">暂无日志</div>
+        </div>
+      </div>
+
+      <!-- 日志详情弹窗 -->
+      <div id="log-modal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-[9999] px-4">
+        <div class="w-full max-w-4xl bg-black/70 backdrop-blur-md rounded-2xl shadow-2xl border border-white/10 overflow-hidden">
+          <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+            <div>
+              <h3 id="log-modal-title" class="text-xl font-bold"></h3>
+              <div id="log-modal-time" class="text-sm text-gray-300 mt-1"></div>
+            </div>
+            <button id="log-modal-close" class="text-gray-200 hover:text-white text-2xl leading-none">&times;</button>
+          </div>
+          <div class="p-6 space-y-5 max-h-[75vh] overflow-auto">
+            <div id="log-modal-content" class="text-gray-100 leading-8 whitespace-pre-wrap"></div>
+            <div id="log-modal-media" class="w-full"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- 页脚 -->
+    <footer class="bg-black text-gray-400 py-12">
+      <div class="container mx-auto px-4 relative">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+          <div class="flex items-center space-x-2 mb-6 md:mb-0">
+            <div class="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center"></div>
+          </div>
+          <nav class="flex flex-wrap justify-center gap-x-8 gap-y-2">
+            <a href="#home"   class="hover:text-secondary transition-colors">首页</a>
+            <a href="#videos" class="hover:text-secondary transition-colors">视频混剪</a>
+            <a href="#events" class="hover:text-secondary transition-colors">百业活动</a>
+            <a href="#logs"  class="hover:text-secondary transition-colors">百业日志</a>
+            <a href="#team"   class="hover:text-secondary transition-colors">百业成员</a>
+            <a href="#contact" class="hover:text-secondary transition-colors">联系我们</a>
+          </nav>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center">
+          <p>&copy; 2025 溟月城. 保留所有权利.4</p>
+          <p>&copy;ICP备案号：冀ICP备2024076555号-4</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 脚本 -->
+    <script src="js/data.js"></script>
+    <script src="js/carousel.js"></script>
+    <script src="js/logs.js"></script>
+    <script src="js/main.js"></script>
+    <!-- 新增 teams 专用脚本 -->
+    <script src="js/teams.js"></script>
+</body>
+</html>
